@@ -1,183 +1,704 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>HBD love</title>	    
-    <link type="text/css" rel="stylesheet" href="./file/default.css">
-    <script type="text/javascript" src="./file/jquery.min.js"></script>
-    <script type="text/javascript" src="./file/jscex.min.js"></script>
-    <script type="text/javascript" src="./file/jscex-parser.js"></script>
-    <script type="text/javascript" src="./file/jscex-jit.js"></script>
-    <script type="text/javascript" src="./file/jscex-builderbase.min.js"></script>
-    <script type="text/javascript" src="./file/jscex-async.min.js"></script>
-    <script type="text/javascript" src="./file/jscex-async-powerpack.min.js"></script>
-    <script type="text/javascript" src="./file/functions.js" charset="utf-8"></script>
-    <script type="text/javascript" src="./file/love.js" charset="utf-8"></script>
-    <script>
-        function playAudio() {
-            var audio = document.getElementById("myAudio");
-            audio.play();
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Ruvina ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-    </script>
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 25%, #6c5ce7 50%, #a29bfe 75%, #fd79a8 100%);
+            background-size: 400% 400%;
+            animation: blueWave 8s ease-in-out infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        @keyframes blueWave {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Animated background particles */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(116, 185, 255, 0.3), rgba(162, 155, 254, 0.3));
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+            box-shadow: 0 0 20px rgba(116, 185, 255, 0.2);
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.7;
+            }
+            50% { 
+                transform: translateY(-30px) rotate(180deg);
+                opacity: 1;
+            }
+        }
+
+        /* Main container */
+        .container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .birthday-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(116, 185, 255, 0.3);
+            border-radius: 25px;
+            padding: 50px 40px;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.1),
+                0 0 0 1px rgba(255, 255, 255, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            text-align: center;
+            max-width: 550px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            transform: scale(0.8);
+            opacity: 0;
+            animation: cardAppear 1.5s ease-out 0.5s forwards;
+        }
+
+        @keyframes cardAppear {
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .birthday-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #74b9ff, #0984e3, #6c5ce7, #a29bfe, #fd79a8);
+            background-size: 400% 400%;
+            animation: gradientShift 4s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2em;
+            font-weight: 700;
+            color: #2d3436;
+            margin-bottom: 15px;
+            opacity: 0;
+            animation: slideInFromTop 1s ease-out 1s forwards;
+            text-shadow: 0 2px 10px rgba(116, 185, 255, 0.3);
+        }
+
+        @keyframes slideInFromTop {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .name-highlight {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.2em;
+            font-weight: 600;
+            color: #0984e3;
+            margin: 15px 0;
+            text-shadow: 0 2px 15px rgba(9, 132, 227, 0.3);
+            opacity: 0;
+            animation: slideInFromLeft 1s ease-out 1.5s forwards;
+            letter-spacing: 1px;
+        }
+
+        @keyframes slideInFromLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .message-container {
+            margin: 40px 0;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 2s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-line {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #2d3436;
+            margin: 12px 0;
+            padding: 12px 20px;
+            border-radius: 20px;
+            background: rgba(116, 185, 255, 0.1);
+            border: 1px solid rgba(116, 185, 255, 0.2);
+            backdrop-filter: blur(10px);
+            transform: translateX(-100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .message-line:hover {
+            background: rgba(116, 185, 255, 0.15);
+            transform: translateX(0) scale(1.02);
+            box-shadow: 0 5px 20px rgba(116, 185, 255, 0.2);
+        }
+
+        .message-line.animate {
+            animation: slideInMessage 0.8s ease-out forwards;
+        }
+
+        @keyframes slideInMessage {
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .emoji {
+            font-size: 1.2em;
+            margin: 0 5px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+            filter: drop-shadow(0 0 10px rgba(116, 185, 255, 0.3));
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-8px);
+            }
+            60% {
+                transform: translateY(-4px);
+            }
+        }
+
+        .heart-rain {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        /* Floating instruction text */
+        .floating-instruction {
+            position: fixed;
+            top: 20%;
+            right: 5%;
+            color: rgba(255, 255, 255, 0.8);
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8em;
+            background: rgba(116, 185, 255, 0.2);
+            padding: 15px 25px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            animation: floatingPulse 3s ease-in-out infinite;
+            transition: all 0.5s ease;
+            z-index: 500;
+            box-shadow: 0 5px 20px rgba(116, 185, 255, 0.2);
+        }
+
+        .floating-instruction:hover {
+            background: rgba(116, 185, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .floating-instruction.clicked {
+            animation: instructionFadeOut 2s ease-out forwards;
+        }
+
+        @keyframes floatingPulse {
+            0%, 100% {
+                transform: translateY(0px);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(-10px);
+                opacity: 1;
+            }
+        }
+
+        @keyframes instructionFadeOut {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.8);
+                pointer-events: none;
+            }
+        }
+        .interactive-heart {
+            position: fixed;
+            font-size: 28px;
+            color: #74b9ff;
+            user-select: none;
+            cursor: grab;
+            z-index: 1000;
+            filter: drop-shadow(0 0 15px rgba(116, 185, 255, 0.6));
+            transition: filter 0.1s ease;
+            animation: heartPop 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            pointer-events: auto;
+            will-change: transform, filter;
+            backface-visibility: hidden;
+            transform-origin: center center;
+        }
+
+        .interactive-heart:active {
+            cursor: grabbing;
+        }
+
+        .interactive-heart.dragging {
+            filter: drop-shadow(0 0 25px rgba(116, 185, 255, 0.8)) drop-shadow(0 0 50px rgba(162, 155, 254, 0.4));
+        }
+
+        @keyframes heartPop {
+            0% {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+            60% {
+                transform: scale(1.2) rotate(10deg);
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .heart {
+            position: absolute;
+            color: #74b9ff;
+            font-size: 18px;
+            opacity: 0.6;
+            animation: heartFall 5s linear infinite;
+            filter: drop-shadow(0 0 10px rgba(116, 185, 255, 0.4));
+        }
+
+        @keyframes heartFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .special-date {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4em;
+            color: #636e72;
+            margin-top: 25px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 3s forwards;
+            text-shadow: 0 2px 10px rgba(116, 185, 255, 0.2);
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .birthday-card {
+                padding: 40px 30px;
+                margin: 20px;
+            }
+            
+            .main-title {
+                font-size: 2.5em;
+            }
+            
+            .name-highlight {
+                font-size: 2.2em;
+            }
+            
+            .message-line {
+                font-size: 1.1em;
+                padding: 8px 15px;
+            }
+        }
+    </style>
 </head>
-<body>
-    <div id="main">
-        <div id="error"><a href="http://www.google.cn/chrome/intl/zh-CN/landing_chrome.html?hl=zh-CN&brand=CHMI">Chrome</a> (<a href="http://firefox.com.cn/download/">Firefox</a>)</div>
-        <audio autoplay="autoplay" height="100" width="100" id="myAudio">
-            <source src="aud.mp3" type="audio/mp3" />
-            <embed height="100" width="100" src="aud.mp3" />
-        </audio>
-        <div id="wrap">
-            <div id="text">
-                <div id="code">
-                    <span class="say">My beautiful wife 💞</span><br>
-                    <span class="say">Happy Birthday 🎈</span><br>
-                    <span class="say">May Allah bless you 🍀</span><br>
-                    <span class="say">And give u many happiness 💕</span><br>
-                    <span class="say">I loved you ❤️</span><br>
-                    <span class="say">And I will always love u 🥺 ❤️</span><br>
-                    <span class="say">Hope u have a great day today ❤️😘</span><br>
+<<body>
+    <!-- Animated background particles -->
+    <div class="particles-container"></div>
+    
+    <!-- Heart rain effect -->
+    <div class="heart-rain"></div>
+
+    <!-- Floating instruction -->
+    <div class="floating-instruction" id="floatingInstruction">
+        Click here bb 💕
+    </div>
+
+    <!-- Background music -->
+    <audio id="background-music" autoplay loop muted>
+        <source src="aud.mp3" type="audio/mp3" />
+    </audio>
+
+    <div class="container">
+        <div class="birthday-card">
+            <h1 class="main-title">Happy Birthday</h1>
+            
+            <div class="name-highlight">
+                Ruvina Azizah Sidharta
+            </div>
+
+            <div class="message-container">
+                <div class="message-line">
+                    My pretty and kind girlfriend <span class="emoji">💖</span>
+                </div>
+                <div class="message-line">
+                    On this special day, I want you to know <span class="emoji">✨</span>
+                </div>
+                <div class="message-line">
+                    How incredibly blessed I am to have you <span class="emoji">💖</span>
+                </div>
+                <div class="message-line">
+                    Your smile lights up my world <span class="emoji">😊</span>
+                </div>
+                <div class="message-line">
+                    Your laugh is my favorite melody <span class="emoji">🎵</span>
+                </div>
+                <div class="message-line">
+                    May Allah bless you with endless happiness <span class="emoji">🤲</span>
+                </div>
+                <div class="message-line">
+                    Today and always, you deserve the world <span class="emoji">🌍</span>
+                </div>
+                <div class="message-line">
+                    I love you more than words can express <span class="emoji">💖</span>
                 </div>
             </div>
-            <div id="clock-box">
-                <span id="clock">577 days 0 hours 0 minutes 0 seconds</span> <!-- Change to "6940 days..." if needed -->
+
+            <div class="special-date">
+                With all my love, today and forever ❤️
             </div>
-            <canvas id="canvas" width="1100" height="680"></canvas>
         </div>
     </div>
 
     <script>
-    (function() {
-        var canvas = $('#canvas');
-		
-        if (!canvas[0].getContext) {
-            $("#error").show();
-            return false;
-        }
-
-        var width = canvas.width();
-        var height = canvas.height();        
-        canvas.attr("width", width);
-        canvas.attr("height", height);
-
-        var opts = {
-            seed: {
-                x: width / 2 - 20,
-                color: "rgb(190, 26, 37)",
-                scale: 2
-            },
-            branch: [
-                [535, 680, 570, 250, 500, 200, 30, 100, [
-                    [540, 500, 455, 417, 340, 400, 13, 100, [
-                        [450, 435, 434, 430, 394, 395, 2, 40]
-                    ]],
-                    [550, 445, 600, 356, 680, 345, 12, 100, [
-                        [578, 400, 648, 409, 661, 426, 3, 80]
-                    ]],
-                    [539, 281, 537, 248, 534, 217, 3, 40],
-                    [546, 397, 413, 247, 328, 244, 9, 80, [
-                        [427, 286, 383, 253, 371, 205, 2, 40],
-                        [498, 345, 435, 315, 395, 330, 4, 60]
-                    ]],
-                    [546, 357, 608, 252, 678, 221, 6, 100, [
-                        [590, 293, 646, 277, 648, 271, 2, 80]
-                    ]]
-                ]] 
-            ],
-            bloom: {
-                num: 700,
-                width: 1080,
-                height: 650,
-            },
-            footer: {
-                width: 1200,
-                height: 5,
-                speed: 10,
+        // Create floating particles
+        function createParticles() {
+            const container = document.querySelector('.particles-container');
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 6 + 2;
+                const left = Math.random() * 100;
+                const animationDelay = Math.random() * 6;
+                
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = left + '%';
+                particle.style.animationDelay = animationDelay + 's';
+                particle.style.top = Math.random() * 100 + '%';
+                
+                container.appendChild(particle);
             }
         }
 
-        var tree = new Tree(canvas[0], width, height, opts);
-        var seed = tree.seed;
-        var foot = tree.footer;
-        var hold = 1;
+        // Create falling hearts
+        function createHeartRain() {
+            const heartRain = document.querySelector('.heart-rain');
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                // Alternate between different blue heart emojis for variety
+                const blueHearts = ['💙', '🤍', '💎', '❄️'];
+                heart.innerHTML = blueHearts[Math.floor(Math.random() * blueHearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                
+                heartRain.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 6000);
+            }, 1200);
+        }
 
-        canvas.click(function(e) {
-            playAudio();
-            var offset = canvas.offset(), x, y;
-            x = e.pageX - offset.left;
-            y = e.pageY - offset.top;
-            if (seed.hover(x, y)) {
-                hold = 0; 
-                canvas.unbind("click");
-                canvas.unbind("mousemove");
-                canvas.removeClass('hand');
+        // Interactive hearts functionality
+        let isCreatingHeart = false;
+        let isDragging = false;
+        let currentHeart = null;
+        let dragStartTime = 0;
+
+        function createInteractiveHeart(x, y) {
+            console.log('Creating heart at:', x, y); // Debug log
+            const heart = document.createElement('div');
+            heart.className = 'interactive-heart';
+            // Use blue themed hearts
+            const blueHearts = ['💙', '🤍', '💎', '🔹'];
+            heart.innerHTML = blueHearts[Math.floor(Math.random() * blueHearts.length)];
+            // Use left/top for initial positioning, transform for dragging
+            heart.style.left = (x - 15) + 'px';
+            heart.style.top = (y - 15) + 'px';
+            heart.style.position = 'fixed';
+            heart.style.zIndex = '1000';
+            
+            document.body.appendChild(heart);
+            
+            // Add drag functionality
+            heart.addEventListener('mousedown', startDrag);
+            heart.addEventListener('touchstart', startDrag);
+            
+            // Auto-remove heart after 30 seconds
+            setTimeout(() => {
+                if (heart.parentNode) {
+                    heart.style.animation = 'heartPop 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55) reverse';
+                    setTimeout(() => heart.remove(), 400);
+                }
+            }, 50000);
+            
+            return heart;
+        }
+
+        function startDrag(e) {
+            e.preventDefault();
+            isDragging = true;
+            currentHeart = e.target;
+            dragStartTime = Date.now();
+            
+            currentHeart.classList.add('dragging');
+            
+            // Attach move and end events to document
+            document.addEventListener('mousemove', onDrag);
+            document.addEventListener('mouseup', endDrag);
+            document.addEventListener('touchmove', onDrag);
+            document.addEventListener('touchend', endDrag);
+        }
+
+        function onDrag(e) {
+            if (!isDragging || !currentHeart) return;
+            
+            e.preventDefault();
+            
+            const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+            const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+            
+            // Update position
+            currentHeart.style.left = (clientX - 15) + 'px';
+            currentHeart.style.top = (clientY - 15) + 'px';
+            
+            // Calculate drag duration and make heart bigger - NO LIMIT!
+            const dragDuration = Date.now() - dragStartTime;
+            const scale = 1.5 + (dragDuration / 1000);
+            const rotation = Math.sin(dragDuration / 100) * 20;
+            
+            // Apply scale and rotation with transform for better performance
+            currentHeart.style.transform = `scale(${scale}) rotate(${rotation}deg)`;
+            
+            // Throttle the glow effect updates for performance
+            if (dragDuration % 50 < 20) {
+                currentHeart.style.filter = `drop-shadow(0 0 ${scale * 15}px rgba(116, 185, 255, 0.8)) drop-shadow(0 0 ${scale * 30}px rgba(162, 155, 254, 0.4))`;
             }
-        }).mousemove(function(e) {
-            var offset = canvas.offset(), x, y;
-            x = e.pageX - offset.left;
-            y = e.pageY - offset.top;
-            canvas.toggleClass('hand', seed.hover(x, y));
+        }
+
+        function endDrag(e) {
+            if (!isDragging) return;
+            
+            isDragging = false;
+            
+            if (currentHeart) {
+                currentHeart.classList.remove('dragging');
+                // Keep the final size
+                const finalScale = currentHeart.style.transform.match(/scale\(([\d.]+)\)/);
+                if (finalScale) {
+                    currentHeart.style.transform = `scale(${finalScale[1]})`;
+                }
+            }
+            
+            currentHeart = null;
+            
+            // Remove event listeners
+            document.removeEventListener('mousemove', onDrag);
+            document.removeEventListener('mouseup', endDrag);
+            document.removeEventListener('touchmove', onDrag);
+            document.removeEventListener('touchend', endDrag);
+        }
+
+        // Auto-start music immediately when page loads
+        let musicStarted = false;
+
+        function startMusicImmediately() {
+            const audio = document.getElementById('background-music');
+            audio.muted = false;
+            audio.play().then(() => {
+                musicStarted = true;
+            }).catch((error) => {
+                document.addEventListener('click', function() {
+                    if (!musicStarted) {
+                        audio.muted = false;
+                        audio.play().then(() => {
+                            musicStarted = true;
+                        }).catch(e => {});
+                    }
+                }, { once: true });
+            });
+        }
+
+        function startMusicOnInteraction() {
+            if (!musicStarted) {
+                const audio = document.getElementById('background-music');
+                audio.muted = false;
+                audio.play().then(() => {
+                    musicStarted = true;
+                }).catch((error) => {});
+            }
+        }
+
+        // Floating instruction functionality
+        let instructionClicked = false;
+
+        function handleInstructionClick() {
+            const instruction = document.getElementById('floatingInstruction');
+            if (!instructionClicked) {
+                instructionClicked = true;
+                instruction.innerHTML = 'Have Fun! 🎉';
+                instruction.classList.add('clicked');
+                
+                // Start music on instruction click
+                startMusicOnInteraction();
+                
+                // Remove the element after animation
+                setTimeout(() => {
+                    instruction.remove();
+                }, 2000);
+            }
+        }
+
+        // Add click handler to background
+        document.addEventListener('click', function(e) {
+            // Start music on any click
+            startMusicOnInteraction();
+            
+            // Check if click is on the floating instruction
+            if (e.target.id === 'floatingInstruction') {
+                handleInstructionClick();
+                return;
+            }
+            
+            // Check if click is NOT on the birthday card or its children
+            const birthdayCard = document.querySelector('.birthday-card');
+            const isClickOnCard = birthdayCard.contains(e.target);
+            
+            if (!isClickOnCard) {
+                e.preventDefault();
+                createInteractiveHeart(e.clientX, e.clientY);
+                
+                // If this is the first heart creation, also trigger instruction click
+                if (!instructionClicked) {
+                    handleInstructionClick();
+                }
+            }
         });
 
-        var seedAnimate = eval(Jscex.compile("async", function () {
-            seed.draw();
-            while (hold) {
-                $await(Jscex.Async.sleep(10));
+        // Add touch support for mobile
+        document.addEventListener('touchstart', function(e) {
+            // Start music on any touch
+            startMusicOnInteraction();
+            
+            const birthdayCard = document.querySelector('.birthday-card');
+            const touch = e.touches[0];
+            const isClickOnCard = birthdayCard.contains(e.target);
+            
+            if (!isClickOnCard) {
+                e.preventDefault();
+                createInteractiveHeart(touch.clientX, touch.clientY);
             }
-            while (seed.canScale()) {
-                seed.scale(0.95);
-                $await(Jscex.Async.sleep(10));
+        });
+
+        // Animate message lines
+        function animateMessages() {
+            const messages = document.querySelectorAll('.message-line');
+            
+            messages.forEach((message, index) => {
+                setTimeout(() => {
+                    message.classList.add('animate');
+                }, index * 300 + 2000);
+            });
+        }
+
+        // Add particles container CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            .particles-container {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                pointer-events: none;
+                z-index: 0;
             }
-            while (seed.canMove()) {
-                seed.move(0, 2);
-                foot.draw();
-                $await(Jscex.Async.sleep(10));
-            }
-        }));
+        `;
+        document.head.appendChild(style);
 
-        var growAnimate = eval(Jscex.compile("async", function () {
-            do {
-                tree.grow();
-                $await(Jscex.Async.sleep(10));
-            } while (tree.canGrow());
-        }));
-
-        var flowAnimate = eval(Jscex.compile("async", function () {
-            do {
-                tree.flower(2);
-                $await(Jscex.Async.sleep(10));
-            } while (tree.canFlower());
-        }));
-
-        var moveAnimate = eval(Jscex.compile("async", function () {
-            tree.snapshot("p1", 240, 0, 610, 680);
-            while (tree.move("p1", 500, 0)) {
-                foot.draw();
-                $await(Jscex.Async.sleep(10));
-            }
-            foot.draw();
-            tree.snapshot("p2", 500, 0, 610, 680);
-
-            canvas.parent().css("background", "url(" + tree.toDataURL('image/png') + ")");
-            canvas.css("background", "#ffe");
-            $await(Jscex.Async.sleep(300));
-            canvas.css("background", "none");
-        }));
-
-        var textAnimate = eval(Jscex.compile("async", function () {
-            $("#code").show().typewriter();
-        }));
-	    
-        var runAsync = eval(Jscex.compile("async", function () {
-            $await(seedAnimate());
-            $await(growAnimate());
-            $await(flowAnimate());
-            $await(moveAnimate());
-            textAnimate().start();
-        }));
-
-        runAsync().start();
-    })();
+        // Initialize all animations when page loads
+        window.addEventListener('load', () => {
+            createParticles();
+            createHeartRain();
+            animateMessages();
+            startMusicImmediately(); // Start music immediately!
+        });
     </script>
 </body>
 </html>
